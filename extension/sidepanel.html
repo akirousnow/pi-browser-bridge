@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="sidepanel.css">
+  <title>Pi</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">π</span>
+        <span class="brand-name">Pi</span>
+      </div>
+      <button id="conn" class="conn conn-connecting" type="button" title="Pi 连接状态">
+        <span class="conn-dot"></span>
+        <span id="connText">连接中…</span>
+      </button>
+    </header>
+
+    <section id="tabCard" class="tab-card"></section>
+
+    <main id="messages" class="messages" aria-live="polite">
+      <div id="empty" class="empty">
+        <div class="empty-glyph">π</div>
+        <div class="empty-title">让 Pi 读写这个页面</div>
+        <div class="empty-desc">先 attach 当前标签页，再用一句话告诉 Pi 要做什么。切换标签页时会自动跟随。</div>
+      </div>
+    </main>
+
+    <div id="activity" class="activity hidden" role="status">
+      <span class="spinner"></span>
+      <span id="activityText"></span>
+    </div>
+
+    <footer class="composer-wrap">
+      <div id="contextBar" class="context-bar hidden">
+        <div id="selectionChip" class="context-chip hidden">
+          <span class="context-chip-label">选中文字</span>
+          <span id="selectionChipText" class="context-chip-text"></span>
+          <button id="selectionChipRemove" class="chip-x" type="button" title="移除选中文字" aria-label="移除选中文字">×</button>
+        </div>
+        <div id="domChip" class="context-chip dom hidden">
+          <span class="context-chip-label">DOM</span>
+          <span id="domChipText" class="context-chip-text"></span>
+          <button id="domChipRemove" class="chip-x" type="button" title="移除 DOM 选择" aria-label="移除 DOM 选择">×</button>
+        </div>
+        <div id="imageChips" class="image-chips"></div>
+      </div>
+
+      <div id="composerBox" class="composer">
+        <div class="composer-tools">
+          <button id="pickBtn" class="tool-btn icon-btn pick-btn" type="button" title="选择页面 DOM 元素" aria-label="选择页面 DOM 元素" disabled>
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 2.5v4M10 13.5v4M2.5 10h4M13.5 10h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+
+          <div class="picker model-picker" id="modelPicker">
+            <button id="modelBtn" class="picker-btn" type="button" title="模型" aria-haspopup="listbox" aria-expanded="false" disabled>
+              <span id="modelBtnLabel" class="picker-btn-label">模型</span>
+              <svg class="picker-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="modelMenu" class="picker-menu hidden" role="listbox" aria-label="选择模型">
+              <div class="picker-search-wrap">
+                <input id="modelSearch" class="picker-search" type="text" placeholder="搜索模型…" autocomplete="off" spellcheck="false">
+              </div>
+              <div id="modelList" class="picker-list"></div>
+            </div>
+          </div>
+
+          <div class="picker thinking-picker" id="thinkingPicker">
+            <button id="thinkingBtn" class="picker-btn thinking-btn" type="button" title="思考强度" aria-haspopup="listbox" aria-expanded="false" disabled>
+              <span class="picker-prefix">思考</span>
+              <span id="thinkingBtnLabel" class="picker-btn-label">—</span>
+              <svg class="picker-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="thinkingMenu" class="picker-menu hidden" role="listbox" aria-label="选择思考强度">
+              <div id="thinkingList" class="picker-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-row">
+          <textarea id="input" rows="2" placeholder="先 attach 当前标签页" disabled></textarea>
+          <button id="stopBtn" class="stop-btn hidden" type="button" title="停止" aria-label="停止">■</button>
+          <button id="sendBtn" class="send-btn" type="button" title="发送" aria-label="发送" disabled>
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 15.5V5M5.6 9.2 10 4.8l4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-label="查看图片">
+    <img id="lightboxImg" alt="">
+  </div>
+
+  <script src="markdown.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

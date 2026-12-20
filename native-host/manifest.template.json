@@ -1,0 +1,9 @@
+{
+  "name": "com.pi.browser_bridge",
+  "description": "Pi Browser Bridge native messaging host",
+  "path": "__HOST_SH__",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://__EXTENSION_ID__/"
+  ]
+}

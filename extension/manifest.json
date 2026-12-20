@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Pi Browser Bridge",
+  "version": "1.3.0",
+  "description": "Pi side panel and local CDP bridge for Chrome-family browsers. Control the current tab with Pi and agent-browser.",
+  "permissions": [
+    "debugger",
+    "tabs",
+    "alarms",
+    "sidePanel",
+    "nativeMessaging",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Pi side panel"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1kRo3ozS4AVGleDNHeQieTWK4UzXGHSJQY0/JNodIgH6quCwGcy+bHECgOG6TIlSrcYB/ntc9hfdRE99Tnyisca6XDWc1oqaXFJPU3MC0c2oWeQXo6qq1HHi06Q6RseotmMEokEvrb131BNEjQzdTfFLfghJC85Aec6gfkx0WBe/qs1mQR9X+q2rL1aQR+okxSdvgDdn3dSyXUduuTkqxW2gaSqE16hbaQzYADS5QMph/OTK8AqE074jDMDuOkKLKN8WZ8P6oJCMgrGFGmSEJMy1eu9u3PEQlHHgtCsE8aThLaajuaiPq0zon93EKCiB1pGkZgX36vnKJFm0pRM7UQIDAQAB",
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file:///*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

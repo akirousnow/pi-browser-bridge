@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+native-host/host.env
+extension/config.local.js
+*.log

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pi Panel Test Page</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; background: #f6f4ef; color: #2f2b26; }
+    main { max-width: 640px; margin: 0 auto; padding: 40px 24px 80px; }
+    h1 { font-size: 26px; margin: 0 0 6px; }
+    .lead { color: #756c60; margin: 0 0 24px; }
+    .card { background: #fffdf9; border: 1px solid #e7dfd4; border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+    label { display: block; font-size: 12px; color: #756c60; margin-bottom: 5px; }
+    input { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 1px solid #d9d0c4; border-radius: 9px; background: #fff; }
+    button { font: inherit; padding: 7px 12px; border-radius: 9px; border: 0; background: #6e8f86; color: #fff; cursor: pointer; margin-top: 10px; }
+    button:hover { background: #5f7f76; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    #greet-result { margin-top: 10px; font-weight: 500; min-height: 20px; }
+    #event-log { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #756c60; white-space: pre-wrap; }
+    #items { margin: 0; padding-left: 20px; }
+    #shadow-host { display: block; }
+  </style>
+</head>
+<body>
+<main>
+  <h1 id="headline">Hello from test page</h1>
+  <p class="lead" id="description">A local page for verifying the Pi side panel reads and writes the live tab.</p>
+
+  <section class="card" id="form-card">
+    <label for="name">Your name</label>
+    <input id="name" name="name" placeholder="Type a name" autocomplete="off">
+    <button id="greet" type="button">Greet</button>
+    <div id="greet-result" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <span>Counter:</span>
+      <strong id="counter">0</strong>
+      <button id="increment" type="button">Increment</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <strong>Items</strong>
+    <ul id="items">
+      <li>First item</li>
+      <li>Second item</li>
+      <li>Third item</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <strong>Open shadow DOM</strong>
+    <div id="shadow-host"></div>
+  </section>
+
+  <section class="card">
+    <strong>Event log</strong>
+    <div id="event-log"></div>
+  </section>
+</main>
+<script>
+  window.__testEvents = [];
+  function record(type, detail) {
+    window.__testEvents.push({ type, detail, t: Date.now() });
+    document.getElementById('event-log').textContent = window.__testEvents.map(e => e.type + ': ' + e.detail).join('\n');
+  }
+  let count = 0;
+  document.getElementById('increment').addEventListener('click', () => {
+    count += 1;
+    document.getElementById('counter').textContent = String(count);
+    record('increment', String(count));
+  });
+  document.getElementById('greet').addEventListener('click', () => {
+    const name = document.getElementById('name').value.trim() || 'stranger';
+    const text = 'Hello, ' + name + '!';
+    document.getElementById('greet-result').textContent = text;
+    record('greet', text);
+  });
+  document.getElementById('name').addEventListener('input', (e) => {
+    record('input', e.target.value);
+  });
+  const shadow = document.getElementById('shadow-host').attachShadow({ mode: 'open' });
+  shadow.innerHTML = '<p id="shadow-text" style="margin:0;color:#5f7f76;">Shadow original</p>';
+  record('loaded', document.title);
+</script>
+</body>
+</html>

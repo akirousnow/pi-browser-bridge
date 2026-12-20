@@ -1,0 +1,12 @@
+{
+  "name": "pi-browser-bridge",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Pi side panel and local CDP bridge for Chrome-family browsers",
+  "license": "MIT",
+  "scripts": {
+    "bridge": "node bridge.js",
+    "install-host": "node scripts/install.mjs",
+    "test-page": "python3 -m http.server 8765 --bind 127.0.0.1 --directory test-page"
+  }
+}
